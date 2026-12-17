@@ -1,0 +1,21 @@
+{
+  "lot_id": "LOT-GF-2026-DEMO",
+  "wafer_id": "W07",
+  "config_id": "CFG-B",
+  "pdk": "gdsfactory_siph_demo_v1",
+  "synthetic": true,
+  "dies": [
+    {
+      "sample_id": "GF-B01",
+      "die_id": "X01_Y03",
+      "parent_assembly_id": "ASM-GF-01",
+      "reworked": false
+    },
+    {
+      "sample_id": "GF-B02",
+      "die_id": "X02_Y03",
+      "parent_assembly_id": "ASM-GF-02",
+      "reworked": false
+    }
+  ]
+}

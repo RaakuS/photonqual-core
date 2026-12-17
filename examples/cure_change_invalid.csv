@@ -1,0 +1,4 @@
+measurement_id,sample_id,channel_id,lot_id,config_id,stress_run_id,stage,checkpoint,metric,value,unit,measured_at,setup_id,calibration_id
+M001,A01,CH1,LOT-A1,CFG-A,RUN-A,pre,0,insertion_loss,1.10,dB,2026-10-01T09:00:00Z,SETUP-1,CAL-1
+M002,A01,CH1,LOT-A1,CFG-A,RUN-A,post,500,insertion_loss,NaN,dB,2026-10-23T09:00:00Z,SETUP-1,CAL-1
+M003,UNKNOWN,CH1,LOT-B1,CFG-B,RUN-B,post,500,insertion_loss,1.32,dB,2026-10-23T09:10:00Z,SETUP-2,

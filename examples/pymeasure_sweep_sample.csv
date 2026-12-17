@@ -1,0 +1,8 @@
+# PyMeasure optical sweep export (SYNTHETIC DEMO)
+# Instrument: Keysight 8164B + N7744A
+# Wavelength_nm: 1310.0
+channel,insertion_loss_db
+CH1,1.14
+CH2,1.18
+CH3,1.21
+CH4,1.16

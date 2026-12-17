@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "photonqual-core and photonproof-mcp: Open-Core Qualification Lineage, Process-Change Evidence Auditing, and Deterministic MCP Server for Integrated Photonics"
+message: "If you use this software or schema in photonic packaging, qualification, or reliability workflows, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Sharma"
+    given-names: "Romika"
+version: "0.2.0"
+date-released: "2026-12-17"
+license: "Apache-2.0"
+repository-code: "https://github.com/RaakuS/photonqual-core"
+keywords:
+  - silicon-photonics
+  - co-packaged-optics
+  - reliability-engineering
+  - JESD264
+  - qualification
+  - model-context-protocol
+  - open-hardware
+abstract: >-
+  A zero-dependency Apache-2.0 Python library, CLI, Streamlit reviewer, and
+  JSON-RPC 2.0 Model Context Protocol (MCP) stdio server for post-packaging
+  photonic qualification lineage, atomic SHA-256 CSV ingestion, paired
+  before-vs-after process-change auditing, pseudoreplication detection, and
+  guardrailed reliability calculations (Arrhenius, chi-squared zero-failure FIT,
+  and right-censored Weibull MLE).

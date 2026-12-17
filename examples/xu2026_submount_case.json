@@ -1,0 +1,88 @@
+{
+  "case_id": "LIT-XU2026-SUBMOUNT-BOND",
+  "revision_id": "1",
+  "product_family": "Ti/AlCu silicon fan-out submount Au-wire bonding for photonic packaging",
+  "intended_decision": "Evidence-quality audit reconstructing the 1-batch-per-route structure reported in Xu et al., Electronics 15(19), 4507 (Oct 2026, DOI: 10.3390/electronics15194507). Demonstrates catching single-batch pseudoreplication even when all 30 monitored bonds exceed the 4.3 gf threshold.",
+  "synthetic": true,
+  "standard_basis": "Public-literature structure reconstruction (Xu et al. 2026; NOT raw author dataset; NOT customer qualification)",
+  "configurations": [
+    {
+      "config_id": "CFG-BASELINE",
+      "role": "baseline",
+      "adhesive": "N/A (Au wire bond on Ti/AlCu)",
+      "cure_recipe": "Unmonitored baseline fabrication route",
+      "package_drawing": "SUBMOUNT-TI-ALCU-REF",
+      "notes": "Reconstructed around reported mean pull force 3.18 gf (1 fabrication batch)"
+    },
+    {
+      "config_id": "CFG-MONITORED",
+      "role": "changed",
+      "adhesive": "N/A (Au wire bond on Ti/AlCu)",
+      "cure_recipe": "Failure-guided route with 2 upstream inspection gates",
+      "package_drawing": "SUBMOUNT-TI-ALCU-REF",
+      "notes": "Reconstructed around reported mean pull force 10.46 gf with 30/30 bonds > 4.3 gf (1 fabrication batch)"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "SUB-BASE-01",
+      "parent_assembly_id": "BATCH-BASE-1",
+      "lot_id": "LOT-BASE-1",
+      "config_id": "CFG-BASELINE",
+      "wafer_id": "W-BASE-1",
+      "die_id": "D01",
+      "history": "Single fabrication batch (reconstructed from Xu et al. 2026 structure)"
+    },
+    {
+      "sample_id": "SUB-MON-01",
+      "parent_assembly_id": "BATCH-MON-1",
+      "lot_id": "LOT-MON-1",
+      "config_id": "CFG-MONITORED",
+      "wafer_id": "W-MON-1",
+      "die_id": "D01",
+      "history": "Single fabrication batch with 30 wire-bond pull tests (reconstructed from Xu et al. 2026 structure)"
+    }
+  ],
+  "stress_runs": [
+    {
+      "stress_run_id": "PULL-BASE",
+      "config_id": "CFG-BASELINE",
+      "protocol_revision": "XU2026-PULL-DEMO",
+      "stress_type": "destructive_wire_pull",
+      "checkpoint_unit": "hours"
+    },
+    {
+      "stress_run_id": "PULL-MON",
+      "config_id": "CFG-MONITORED",
+      "protocol_revision": "XU2026-PULL-DEMO",
+      "stress_type": "destructive_wire_pull",
+      "checkpoint_unit": "hours"
+    }
+  ],
+  "setup_ids": ["PULL-TESTER-1"],
+  "calibration_records": [
+    {
+      "calibration_id": "CAL-PULL-1",
+      "setup_id": "PULL-TESTER-1",
+      "instrument_model": "Wire-Pull-Tester-Demo",
+      "calibrated_at": "2026-01-01T00:00:00Z",
+      "expires_at": "2027-01-01T00:00:00Z",
+      "traceability_ref": "DEMO-FORCE-CAL"
+    }
+  ],
+  "failure_analyses": [],
+  "requirements": [
+    {
+      "clause_id": "REQ-BOND-PULL-4.3GF",
+      "standard_ref": "XU2026-THRESHOLD-PLUS-3LOT-QUAL",
+      "title": "Au wire-bond pull force >= 4.3 gf with multi-lot qualification diversity",
+      "description": "Every tested bond must exceed 4.3 gf AND production qualification requires >= 3 independent fabrication lots (30 bonds on 1 batch is NOT multi-lot proof).",
+      "metric": "wire_bond_pull_force",
+      "min_value": 4.3,
+      "min_independent_lots": 3,
+      "min_samples_per_config": 3,
+      "require_calibration": true,
+      "require_matched_setup": true
+    }
+  ]
+}

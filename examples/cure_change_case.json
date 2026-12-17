@@ -1,0 +1,117 @@
+{
+  "case_id": "DEMO-CURE-2026-01",
+  "revision_id": "1",
+  "product_family": "Synthetic fiber-attach optical engine subassembly",
+  "intended_decision": "Determine whether CURE-B adhesive cure recipe can leverage baseline CURE-A qualification evidence or requires additional testing",
+  "synthetic": true,
+  "standard_basis": "JESD264-aligned internal evidence schema (SYNTHETIC WORKFLOW DEMO — not normative certification)",
+  "configurations": [
+    {
+      "config_id": "CFG-A",
+      "role": "baseline",
+      "adhesive": "ADH-1",
+      "cure_recipe": "CURE-A (baseline UV+thermal)",
+      "package_drawing": "PKG-FAU-REV1",
+      "pdk_revision": "SiPh-PDK-2.4",
+      "design_revision": "PIC-REV3"
+    },
+    {
+      "config_id": "CFG-B",
+      "role": "changed",
+      "adhesive": "ADH-1",
+      "cure_recipe": "CURE-B (shortened thermal ramp)",
+      "package_drawing": "PKG-FAU-REV1",
+      "pdk_revision": "SiPh-PDK-2.4",
+      "design_revision": "PIC-REV3"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "A01",
+      "parent_assembly_id": "ASM-A01",
+      "lot_id": "LOT-A1",
+      "config_id": "CFG-A",
+      "wafer_id": "W01",
+      "die_id": "X01_Y02",
+      "history": "Virgin build (synthetic)",
+      "reworked": false
+    },
+    {
+      "sample_id": "A02",
+      "parent_assembly_id": "ASM-A02",
+      "lot_id": "LOT-A2",
+      "config_id": "CFG-A",
+      "wafer_id": "W02",
+      "die_id": "X03_Y01",
+      "history": "Virgin build (synthetic)",
+      "reworked": false
+    },
+    {
+      "sample_id": "B01",
+      "parent_assembly_id": "ASM-B01",
+      "lot_id": "LOT-B1",
+      "config_id": "CFG-B",
+      "wafer_id": "W05",
+      "die_id": "X02_Y04",
+      "history": "Virgin build (synthetic)",
+      "reworked": false
+    },
+    {
+      "sample_id": "B02",
+      "parent_assembly_id": "ASM-B02",
+      "lot_id": "LOT-B1",
+      "config_id": "CFG-B",
+      "wafer_id": "W05",
+      "die_id": "X02_Y05",
+      "history": "Virgin build (synthetic)",
+      "reworked": false
+    }
+  ],
+  "stress_runs": [
+    {
+      "stress_run_id": "RUN-A",
+      "config_id": "CFG-A",
+      "protocol_revision": "DEMO-DH8585-REV1",
+      "stress_type": "damp_heat_85_85",
+      "checkpoint_unit": "hours",
+      "temperature_c": 85.0,
+      "humidity_rh": 85.0
+    },
+    {
+      "stress_run_id": "RUN-B",
+      "config_id": "CFG-B",
+      "protocol_revision": "DEMO-DH8585-REV1",
+      "stress_type": "damp_heat_85_85",
+      "checkpoint_unit": "hours",
+      "temperature_c": 85.0,
+      "humidity_rh": 85.0
+    }
+  ],
+  "setup_ids": ["SETUP-1", "SETUP-2"],
+  "calibration_records": [
+    {
+      "calibration_id": "CAL-1",
+      "setup_id": "SETUP-1",
+      "instrument_model": "Keysight-8164B-Synthetic",
+      "calibrated_at": "2026-06-01T00:00:00Z",
+      "expires_at": "2027-06-01T00:00:00Z",
+      "uncertainty_db": 0.05,
+      "traceability_ref": "DEMO-NIST-TRACE-001"
+    }
+  ],
+  "failure_analyses": [],
+  "requirements": [
+    {
+      "clause_id": "REQ-IL-DELTA",
+      "standard_ref": "DEMO-JESD264-ALIGNED-CHANGE",
+      "title": "Damp-heat insertion loss stability and lot independence",
+      "description": "Paired insertion-loss drift must remain <= 0.50 dB across >= 3 independent lots and >= 11 samples per configuration, with calibrated matched stations.",
+      "metric": "insertion_loss",
+      "max_delta_abs": 0.5,
+      "min_independent_lots": 3,
+      "min_samples_per_config": 11,
+      "require_calibration": true,
+      "require_matched_setup": true
+    }
+  ]
+}

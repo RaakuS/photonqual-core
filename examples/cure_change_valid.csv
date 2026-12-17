@@ -1,0 +1,9 @@
+measurement_id,sample_id,channel_id,lot_id,config_id,stress_run_id,stage,checkpoint,metric,value,unit,measured_at,setup_id,calibration_id
+M001,A01,CH1,LOT-A1,CFG-A,RUN-A,pre,0,insertion_loss,1.10,dB,2026-10-01T09:00:00Z,SETUP-1,CAL-1
+M002,A01,CH1,LOT-A1,CFG-A,RUN-A,post,500,insertion_loss,1.22,dB,2026-10-23T09:00:00Z,SETUP-1,CAL-1
+M003,A02,CH1,LOT-A2,CFG-A,RUN-A,pre,0,insertion_loss,1.08,dB,2026-10-01T09:05:00Z,SETUP-1,CAL-1
+M004,A02,CH1,LOT-A2,CFG-A,RUN-A,post,500,insertion_loss,1.19,dB,2026-10-23T09:05:00Z,SETUP-1,CAL-1
+M005,B01,CH1,LOT-B1,CFG-B,RUN-B,pre,0,insertion_loss,1.12,dB,2026-10-01T09:10:00Z,SETUP-1,CAL-1
+M006,B01,CH1,LOT-B1,CFG-B,RUN-B,post,500,insertion_loss,1.34,dB,2026-10-23T09:10:00Z,SETUP-2,
+M007,B02,CH1,LOT-B1,CFG-B,RUN-B,pre,0,insertion_loss,1.15,dB,2026-10-01T09:15:00Z,SETUP-1,CAL-1
+M008,B02,CH1,LOT-B1,CFG-B,RUN-B,post,500,insertion_loss,1.72,dB,2026-10-23T09:15:00Z,SETUP-1,CAL-1

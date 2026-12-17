@@ -1,0 +1,4 @@
+timestamp,module_id,lane,elapsed_hours,tx_bias_ma,tx_power_dbm,heater_mw
+2026-10-01T00:00:00Z,MOD-01,L0,0,42.1,2.10,18.4
+2026-10-15T00:00:00Z,MOD-01,L0,336,44.8,1.95,19.1
+2026-10-29T00:00:00Z,MOD-01,L0,672,48.5,1.72,20.3
